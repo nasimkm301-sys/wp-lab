@@ -1,0 +1,20 @@
+<html>
+<head>
+<title>bg change</title>
+</head>
+<body>
+<h1>change bg color</h1>
+<button onclick="clrchange()">change color</button>
+<script>
+let clr=["blue","red","yellow"];
+let i=0;
+function clrchange(){
+document.body.style.backgroundColor = clr[i];
+i++;
+if(i>=clr.length){
+i=0;
+}
+}
+</script>
+</body>
+</html>
