@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PG Student Registration Form AWH College</title>
+</head>
+<body style="background-color: purple;">
+    <center>
+        <h2>PG Student Registration Form AWH College</h2>
+        <form style="background-color: lightyellow; padding: 20px; width: 350px;" method="post" onsubmit="return validateForm();">
+            <label>Name:</label><br>
+            <input type="text" id="name" placeholder="Enter your name">
+            <br><br>
+            <label>Email:</label><br>
+            <input type="email" id="email" placeholder="Enter your email">
+            <br><br>
+            <label>Password:</label><br>
+            <input type="password" id="password" placeholder="Enter password">
+            <br><br>
+            <label>Phone Number:</label><br>
+            <input type="tel" id="phone" placeholder="Enter phone Number">
+            <br><br>
+            <label>Date of Birth:</label><br>
+            <input type="date" id="dob">
+            <br><br>
+            <label>Gender:</label><br>
+            <input type="radio" name="gender" value="male"> Male
+            <input type="radio" name="gender" value="female"> Female
+            <input type="radio" name="gender" value="other"> Other
+            <br><br>
+            <label>Select Course:</label><br>
+            <select id="course">
+                <option value="">Choose a course</option>
+                <option value="mca">MCA</option>
+                <option value="bca">BCA</option>
+                <option value="bba">BBA</option>
+                <option value="b.com">B.COM</option>
+                <option value="bsc">BSc</option>
+            </select>
+            <br><br>
+            <label>Select Your hobbies:</label><br>
+            <input type="checkbox" name="hobby" value="reading"> Reading
+            <input type="checkbox" name="hobby" value="music"> Music
+            <br>
+            <input type="checkbox" name="hobby" value="sports"> Sports
+            <input type="checkbox" name="hobby" value="drawing"> Drawing
+            <br><br>
+            <label>Address:</label><br>
+            <textarea id="address" rows="4" cols="30" placeholder="Enter your address"></textarea>
+            <br><br>
+            <input type="checkbox" id="terms"> I agree to the terms and conditions.
+            <br><br>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </form>
+
+        <script>
+            function validateForm() {
+                var name = document.getElementById("name").value;
+                var email = document.getElementById("email").value;
+                var password = document.getElementById("password").value;
+                var phone = document.getElementById("phone").value;
+                var dob = document.getElementById("dob").value;
+                var course = document.getElementById("course").value;
+                var address = document.getElementById("address").value;
+                var gender = document.getElementsByName("gender");
+                var hobbies = document.getElementsByName("hobby");
+
+                var genderSelected = false;
+                var hobbySelected = false;
+
+                if (name.trim() == "") {
+                    alert("Enter your name");
+                    return false;
+                }
+
+                if (email.trim() == "") {
+                    alert("Enter your Email");
+                    return false;
+                }
+
+                if (password == "") {
+                    alert("Enter your password");
+                    return false;
+                }
+
+                if (phone.trim() == "") {
+                    alert("Enter your phone number");
+                    return false;
+                }
+
+                if (dob == "") {
+                    alert("Select your date of birth");
+                    return false;
+                }
+
+                for (var i = 0; i < gender.length; i++) {
+                    if (gender[i].checked) {
+                        genderSelected = true;
+                    }
+                }
+
+                if (!genderSelected) {
+                    alert("Please select your gender");
+                    return false;
+                }
+
+                if (course == "") {
+                    alert("Please select a course");
+                    return false;
+                }
+
+                for (var i = 0; i < hobbies.length; i++) {
+                    if (hobbies[i].checked) {
+                        hobbySelected = true;
+                    }
+                }
+
+                if (!hobbySelected) {
+                    alert("Please select at least one hobby");
+                    return false;
+                }
+
+                if (address.trim() == "") {
+                    alert("Enter your address");
+                    return false;
+                }
+
+                if (!document.getElementById("terms").checked) {
+                    alert("Please accept terms and conditions");
+                    return false;
+                }
+
+                alert("Registration Successful!");
+                return true;
+            }
+        </script>
+    </center>
+</body>
+</html>
